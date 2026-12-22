@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags for Google Search -->
+    <title>FR ASSISTANT - Smart Voice Assistant</title>
+    <meta name="description" content="FR ASSISTANT is a fast, free web-based voice assistant built with HTML, CSS, and JavaScript. Open YouTube, Facebook, Google, and search anything by voice.">
+    <meta name="keywords" content="FR ASSISTANT, FR Assistant, Voice Assistant, Web Assistant, MD FAJLY RABBY">
+    <meta name="author" content="FR">
+
+    <style>
+        /* Color Theme: Blue, Yellow, White */
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #002b5c;
+            --accent-yellow: #ffd600;
+            --light-yellow: #fff3b0;
+            --pure-white: #ffffff;
+            --soft-bg: #f0f4f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: var(--pure-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            background: var(--pure-white);
+            color: var(--dark-blue);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            padding: 30px 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 4px solid var(--accent-yellow);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: var(--dark-blue);
+            font-weight: 800;
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-blue);
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lang-btn {
+            background: var(--soft-bg);
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: var(--accent-yellow);
+        }
+
+        /* Mic Button */
+        .mic-wrapper {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mic-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            border: 5px solid var(--accent-yellow);
+            color: var(--pure-white);
+            font-size: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .mic-btn:hover {
+            transform: scale(1.05);
+            background: var(--dark-blue);
+        }
+
+        .mic-btn.listening {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+            border-color: var(--primary-blue);
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 214, 0, 0.8); }
+            70% { box-shadow: 0 0 0 22px rgba(255, 214, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 214, 0, 0); }
+        }
+
+        .status-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            min-height: 22px;
+            margin-bottom: 12px;
+        }
+
+        /* Output Box */
+        .output-box {
+            background: var(--soft-bg);
+            border-left: 5px solid var(--accent-yellow);
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 60px;
+            font-size: 14px;
+            color: var(--dark-blue);
+            text-align: left;
+            margin-bottom: 20px;
+            word-wrap: break-word;
+        }
+
+        /* Text Input Fallback */
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+            color: var(--dark-blue);
+        }
+
+        .input-group button {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .input-group button:hover {
+            background: #e6c200;
+        }
+
+        /* Quick Action Chips */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .chip {
+            background: var(--primary-blue);
+            color: var(--pure-white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chip:hover {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+        }
+
+        .footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: var(--light-yellow);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="badge">AI Web Tool</div>
+        <h1>FR ASSISTANT</h1>
+        <p class="subtitle">Tap the mic and speak your command</p>
+
+        <!-- Language Switcher -->
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btnEn" onclick="setLang('en-US')">English</button>
+            <button class="lang-btn" id="btnBn" onclick="setLang('bn-BD')">Bangla Voice</button>
+        </div>
+
+        <!-- Microphone Button -->
+        <div class="mic-wrapper">
+            <button class="mic-btn" id="micBtn" title="Click to Speak">🎤</button>
+        </div>
+
+        <div class="status-text" id="status">Ready to help you</div>
+
+        <!-- Command Display -->
+        <div class="output-box" id="output">
+            <strong>Assistant:</strong> Hello! Say "Open YouTube", "Open Facebook", "Time", or search anything on Google.
+        </div>
+
+        <!-- Manual Text Input -->
+        <div class="input-group">
+            <input type="text" id="textInput" placeholder="Type a command...">
+            <button onclick="handleTextCommand()">GO</button>
+        </div>
+
+        <!-- Quick Shortcuts -->
+        <div class="quick-actions">
+            <button class="chip" onclick="executeCommand('open youtube')">YouTube</button>
+            <button class="chip" onclick="executeCommand('open facebook')">Facebook</button>
+            <button class="chip" onclick="executeCommand('open tiktok')">TikTok</button>
+            <button class="chip" onclick="executeCommand('open google')">Google</button>
+            <button class="chip" onclick="executeCommand('what time is it')">Time</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 FR ASSISTANT | Powered by GitHub Pages
+    </div>
+
+    <script>
+        const micBtn = document.getElementById('micBtn');
+        const statusText = document.getElementById('status');
+        const outputBox = document.getElementById('output');
+        const textInput = document.getElementById('textInput');
+
+        let currentLang = 'en-US';
+
+        // Speech Synthesis (Talk back)
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Update UI Message
+        function showResponse(msg, userCmd = null) {
+            let html = '';
+            if (userCmd) {
+                html += `<strong>You:</strong> ${userCmd}<br>`;
+            }
+            html += `<strong>FR Assistant:</strong> ${msg}`;
+            outputBox.innerHTML = html;
+            speak(msg);
+        }
+
+        // Setup Speech Recognition
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = currentLang;
+
+            recognition.onstart = () => {
+                micBtn.classList.add('listening');
+                statusText.textContent = 'Listening... Speak now!';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                statusText.textContent = 'Processing...';
+                executeCommand(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                micBtn.classList.remove('listening');
+                statusText.textContent = 'Error: ' + event.error;
+            };
+
+            recognition.onend = () => {
+                micBtn.classList.remove('listening');
+                if (statusText.textContent === 'Listening... Speak now!') {
+                    statusText.textContent = 'Tap mic to try again';
+                }
+            };
+        } else {
+            statusText.textContent = 'Voice not supported in this browser. Use text input.';
+            micBtn.disabled = true;
+        }
+
+        // Language Toggle
+        function setLang(lang) {
+            currentLang = lang;
+            if (recognition) recognition.lang = lang;
+            document.getElementById('btnEn').classList.toggle('active', lang === 'en-US');
+            document.getElementById('btnBn').classList.toggle('active', lang === 'bn-BD');
+            statusText.textContent = lang === 'en-US' ? 'English Voice Selected' : 'Bangla Voice Selected';
+        }
+
+        // Mic Button Click
+        micBtn.addEventListener('click', () => {
+            if (recognition) {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    recognition.stop();
+                }
+            }
+        });
+
+        // Handle Text Input
+        function handleTextCommand() {
+            const val = textInput.value.trim();
+            if (val) {
+                executeCommand(val);
+                textInput.value = '';
+            }
+        }
+
+        textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleTextCommand();
+        });
+
+        // Main Command Logic
+        function executeCommand(rawCmd) {
+            const cmd = rawCmd.toLowerCase();
+            statusText.textContent = 'Done!';
+
+            // YouTube
+            if (cmd.includes('youtube') || cmd.includes('ইউটিউব')) {
+                const searchMatch = cmd.replace(/open youtube|youtube|search on youtube|ইউটিউবে যাও|ইউটিউব/g, '').trim();
+                if (searchMatch.length > 1) {
+                    showResponse(`Searching ${searchMatch} on YouTube`, rawCmd);
+                    setTimeout(() => {
+                        window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(searchMatch)}`, '_blank');
+                    }, 800);
+                } else {
+                    showResponse('Opening YouTube for you.', rawCmd);
+                    setTimeout(() => {
+                        window.open('https://www.youtube.com', '_blank');
+                    }, 800);
+                }
+            }
+            // Facebook
+            else if (cmd.includes('facebook') || cmd.includes('ফেসবুক')) {
+                showResponse('Opening Facebook.', rawCmd);
+                setTimeout(() => {
+                    window.open('https://www.facebook.com', '_blank');
+                }, 800);
+            }
+            // TikTok
+            else if (cmd.includes('tiktok') || cmd.includes('টিকটক')) {
+                showResponse('Opening TikTok.', rawCmd);
+                setTimeout(() => {
+                    window.open('https://www.tiktok.com', '_blank');
+                }, 800);
+            }
+            // WhatsApp
+            else if (cmd.includes('whatsapp') || cmd.includes('হোয়াটসঅ্যাপ')) {
+                showResponse('Opening WhatsApp.', rawCmd);
+                setTimeout(() => {
+                    window.open('https://web.whatsapp.com', '_blank');
+                }, 800);
+            }
+            // Instagram
+            else if (cmd.includes('instagram') || cmd.includes('ইনস্টাগ্রাম')) {
+                showResponse('Opening Instagram.', rawCmd);
+                setTimeout(() => {
+                    window.open('https://www.instagram.com', '_blank');
+                }, 800);
+            }
+            // Google Home
+            else if (cmd === 'open google' || cmd === 'google' || cmd.includes('গুগল ওপেন')) {
+                showResponse('Opening Google.', rawCmd);
+                setTimeout(() => {
+                    window.open('https://www.google.com', '_blank');
+                }, 800);
+            }
+            // Time
+            else if (cmd.includes('time') || cmd.includes('সময়') || cmd.includes('কয়টা বাজে')) {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                showResponse(`The current time is ${timeStr}.`, rawCmd);
+            }
+            // Date
+            else if (cmd.includes('date') || cmd.includes('তারিখ')) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                showResponse(`Today is ${dateStr}.`, rawCmd);
+            }
+            // Greetings
+            else if (cmd.includes('hello') || cmd.includes('hi') || cmd.includes('হ্যালো')) {
+                showResponse('Hello! I am FR Assistant. How can I help you today?', rawCmd);
+            }
+            // Identity
+            else if (cmd.includes('who are you') || cmd.includes('your name')) {
+                showResponse('I am FR Assistant, your smart web voice assistant.', rawCmd);
+            }
+            // Default: Search on Google
+            else {
+                showResponse(`Searching Google for "${rawCmd}"`, rawCmd);
+                setTimeout(() => {
+                    window.open(`https://www.google.com/search?q=${encodeURIComponent(rawCmd)}`, '_blank');
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
